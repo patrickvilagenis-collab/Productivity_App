@@ -9,6 +9,11 @@ import { serverClient, AUDIO_BUCKET } from "@/lib/supabase";
 import { transcribe } from "@/lib/transcribe";
 import { categorize } from "@/lib/categorize";
 import { sendMessage } from "@/lib/telegram";
+import { localDateStr } from "@/lib/time";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export async function POST(req: Request) {
   if (req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
@@ -33,8 +38,8 @@ export async function POST(req: Request) {
     // 2. categorize
     const { data: user } = await db.from("app_user").select("timezone").single();
     const { data: habits } = await db.from("habits").select("name").eq("active", true);
-    const tz = user?.timezone ?? "UTC";
-    const today = new Date().toISOString().slice(0, 10); // resolve in tz in real impl
+    const tz = user?.timezone ?? process.env.USER_TIMEZONE ?? "UTC";
+    const today = localDateStr(tz);
     const items = await categorize(transcript ?? "", {
       today,
       timezone: tz,

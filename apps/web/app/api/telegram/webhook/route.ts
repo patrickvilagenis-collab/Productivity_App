@@ -9,6 +9,10 @@ import { NextResponse } from "next/server";
 import { serverClient, AUDIO_BUCKET } from "@/lib/supabase";
 import { isOwner, verifyWebhook, downloadFile, sendMessage } from "@/lib/telegram";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
 export async function POST(req: Request) {
   if (!verifyWebhook(req)) {
     return NextResponse.json({ ok: false }, { status: 401 });

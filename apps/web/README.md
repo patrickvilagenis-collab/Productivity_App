@@ -3,18 +3,25 @@
 The single deployable: web dashboard **+** API route handlers (Telegram webhook,
 capture processing, cron briefings). Deploys to Vercel.
 
-> **Status: illustrative scaffolding.** The files under `app/api` and `lib` show
-> the real shapes, signatures, and prompts but are **stubs** — they are not a
-> runnable app yet. Build order is in [`../../docs/ROADMAP.md`](../../docs/ROADMAP.md).
+> **Status: runnable.** This is a complete Next.js 14 app — it installs, builds,
+> and type-checks. You still need to supply real credentials (Supabase, Claude,
+> OpenAI, Telegram) in `.env.local` and apply the schema before it does anything.
 
-## Bootstrapping the real app
+## Run it
 
 ```bash
 # from apps/web
-npx create-next-app@latest . --typescript --app --eslint
-npm install @supabase/supabase-js @anthropic-ai/sdk openai
-# then merge the stub files in app/api and lib into the generated project
+npm install
+cp ../../.env.example .env.local   # then fill in real values
+npm run dev                        # http://localhost:3000
+
+# one-time setup once env + Supabase schema are ready:
+npm run seed            # create the single app_user + starter habits
+npm run setup:webhook   # point Telegram at <NEXT_PUBLIC_APP_URL>/api/telegram/webhook
 ```
+
+Sign in to the dashboard with `APP_PASSWORD`. Build for production with
+`npm run build`.
 
 ## Layout
 

@@ -61,6 +61,7 @@ and habits over time → Claude closes your day and opens the next one for you.
 5. Deploy `apps/web` to Vercel; point the Telegram webhook at `/api/telegram/webhook`.
 6. Add Vercel Cron entries for the closing reminder and morning briefing.
 
-> The code under `apps/web` is **illustrative scaffolding** (stubs with the real
-> shapes and prompts), not yet a runnable app. The MVP build order is in
-> [`docs/ROADMAP.md`](docs/ROADMAP.md).
+> The app under `apps/web` is a **complete, building Next.js 14 project**
+> (capture loop, dashboard, auth, cron briefings). Add real credentials and the
+> Supabase schema to bring it to life — see [`apps/web/README.md`](apps/web/README.md)
+> and the build order in [`docs/ROADMAP.md`](docs/ROADMAP.md).
